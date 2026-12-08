@@ -1,0 +1,239 @@
+{
+  "variety": "en-UK",
+  "shapes": {
+    "train": [
+      2822,
+      5
+    ],
+    "valid": [
+      386,
+      5
+    ],
+    "combined": [
+      3208,
+      5
+    ]
+  },
+  "missing_values": {
+    "train": {
+      "source": 0,
+      "variety": 0,
+      "text": 0,
+      "sentiment": 0,
+      "sarcasm": 0
+    },
+    "valid": {
+      "source": 0,
+      "variety": 0,
+      "text": 0,
+      "sentiment": 0,
+      "sarcasm": 0
+    }
+  },
+  "duplicates_and_leakage": {
+    "train_internal_exact_dup": 7,
+    "train_internal_norm_dup": 8,
+    "valid_internal_exact_dup": 0,
+    "valid_internal_norm_dup": 0,
+    "train_valid_norm_overlap": 4
+  },
+  "distributions": {
+    "train_source": {
+      "google": 1817,
+      "reddit": 1005
+    },
+    "train_sentiment": {
+      "1": 1474,
+      "0": 1348
+    },
+    "train_sarcasm": {
+      "0": 2603,
+      "1": 219
+    },
+    "valid_source": {
+      "google": 248,
+      "reddit": 138
+    },
+    "valid_sentiment": {
+      "1": 202,
+      "0": 184
+    },
+    "valid_sarcasm": {
+      "0": 356,
+      "1": 30
+    },
+    "source_sent_pct": {
+      "Negative (0)": {
+        "google": 25.18,
+        "reddit": 88.54
+      },
+      "Positive (1)": {
+        "google": 74.82,
+        "reddit": 11.46
+      }
+    },
+    "source_sarc_pct": {
+      "Not Sarcastic (0)": {
+        "google": 99.95,
+        "reddit": 78.3
+      },
+      "Sarcastic (1)": {
+        "google": 0.05,
+        "reddit": 21.7
+      }
+    }
+  },
+  "sentiment_x_sarcasm": {
+    "counts": {
+      "0": {
+        "0": 1286,
+        "1": 1673
+      },
+      "1": {
+        "0": 246,
+        "1": 3
+      }
+    },
+    "chi2": 279.6499,
+    "p_value": 8.951296544509231e-63,
+    "cramers_v": 0.2953
+  },
+  "text_stats": {
+    "char_len": {
+      "count": 3208.0,
+      "mean": 325.87,
+      "std": 289.57,
+      "min": 4.0,
+      "25%": 138.0,
+      "50%": 257.0,
+      "75%": 406.0,
+      "max": 3088.0
+    },
+    "word_count": {
+      "count": 3208.0,
+      "mean": 59.64,
+      "std": 53.53,
+      "min": 1.0,
+      "25%": 25.0,
+      "50%": 47.0,
+      "75%": 75.0,
+      "max": 569.0
+    },
+    "skew_char_len": 2.565,
+    "skew_word_count": 2.605,
+    "skew_log_word_count": -0.523
+  },
+  "vif": {
+    "n_qmark": 1.058,
+    "n_allcaps": 1.065,
+    "n_excl": 1.1,
+    "n_negation": 1.48,
+    "avg_word_len": 1.517,
+    "polarity_shift": 1.531,
+    "n_intensifier": 1.637,
+    "n_counterfactual": 1.652,
+    "co_pos_neg": 1.779,
+    "n_neg_words": 1.904,
+    "n_pos_words": 2.059,
+    "char_len": 175.464,
+    "word_count": 183.642
+  },
+  "mann_whitney_tests": {
+    "sentiment": {
+      "word_count": {
+        "mean_0": 56.2174,
+        "mean_1": 62.7763,
+        "p_value": 1.3619790898145682e-15
+      },
+      "n_pos_words": {
+        "mean_0": 0.6299,
+        "mean_1": 3.3628,
+        "p_value": 0.0
+      },
+      "n_neg_words": {
+        "mean_0": 0.9556,
+        "mean_1": 0.4123,
+        "p_value": 9.463249839821083e-41
+      },
+      "n_negation": {
+        "mean_0": 0.9954,
+        "mean_1": 0.4785,
+        "p_value": 4.077790419193064e-35
+      },
+      "n_counterfactual": {
+        "mean_0": 0.611,
+        "mean_1": 0.8622,
+        "p_value": 1.1809460877432969e-17
+      },
+      "n_qmark": {
+        "mean_0": 0.2317,
+        "mean_1": 0.0358,
+        "p_value": 8.598453399241214e-41
+      },
+      "n_excl": {
+        "mean_0": 0.2396,
+        "mean_1": 0.3663,
+        "p_value": 6.064394449792367e-12
+      },
+      "polarity_shift": {
+        "mean_0": 0.7918,
+        "mean_1": 1.5877,
+        "p_value": 2.2013952168588423e-75
+      }
+    },
+    "sarcasm": {
+      "word_count": {
+        "mean_0": 62.2072,
+        "mean_1": 29.1847,
+        "p_value": 2.2801644796527595e-41
+      },
+      "n_pos_words": {
+        "mean_0": 2.2078,
+        "mean_1": 0.2731,
+        "p_value": 2.17229177175342e-52
+      },
+      "n_neg_words": {
+        "mean_0": 0.6979,
+        "mean_1": 0.3614,
+        "p_value": 4.851342988791544e-06
+      },
+      "n_negation": {
+        "mean_0": 0.7425,
+        "mean_1": 0.5221,
+        "p_value": 0.0033065035097188875
+      },
+      "n_counterfactual": {
+        "mean_0": 0.7868,
+        "mean_1": 0.2129,
+        "p_value": 5.288735163547871e-23
+      },
+      "n_qmark": {
+        "mean_0": 0.1146,
+        "mean_1": 0.3052,
+        "p_value": 1.4133387882812636e-14
+      },
+      "n_excl": {
+        "mean_0": 0.3197,
+        "mean_1": 0.1406,
+        "p_value": 0.0026968844017399157
+      },
+      "polarity_shift": {
+        "mean_0": 1.2693,
+        "mean_1": 0.4739,
+        "p_value": 1.2052047683032975e-24
+      }
+    }
+  },
+  "source_chi2_tests": {
+    "sentiment": {
+      "chi2": 1181.2165,
+      "p_value": 7.370604139675093e-259,
+      "cramers_v": 0.6068
+    },
+    "sarcasm": {
+      "chi2": 478.6252,
+      "p_value": 4.2548859003345566e-106,
+      "cramers_v": 0.3863
+    }
+  }
+}

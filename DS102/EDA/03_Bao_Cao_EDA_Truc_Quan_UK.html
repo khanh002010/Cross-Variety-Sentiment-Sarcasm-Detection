@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo EDA Trực Quan — Tiếng Anh–Anh (en-UK, DS102)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #1d4ed8;
+      --accent: #059669;
+      --warn: #d97706;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 28px 24px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+    header h1 { margin: 0 0 8px; font-size: 1.85rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.98rem; }
+    nav { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 10px 16px; }
+    nav a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.88rem; padding: 6px 12px; border-radius: 999px; background: #f3f4f6; transition: 0.2s; }
+    nav a:hover { background: var(--primary); color: #fff; }
+    .container { max-width: 1200px; margin: 24px auto; padding: 0 18px 48px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+    .kpi .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 1.55rem; font-weight: 700; margin: 4px 0; color: var(--primary); }
+    .kpi .sub { font-size: 0.84rem; color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .card h2 { margin-top: 0; font-size: 1.3rem; color: #1e3a8a; border-bottom: 2px solid #eff6ff; padding-bottom: 8px; }
+    .callout { border-left: 4px solid var(--primary); background: #eff6ff; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 0.94rem; }
+    .callout.tip { border-left-color: var(--accent); background: #ecfdf5; }
+    .chart-box { text-align: center; margin: 16px 0; }
+    .chart-box img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); cursor: zoom-in; }
+    .chart-box img:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+    .chart-caption { font-size: 0.86rem; color: var(--muted); margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 700; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .badge.ok { background: #d1fae5; color: #065f46; }
+    .badge.warn { background: #fef3c7; color: #92400e; }
+    #lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999; justify-content: center; align-items: center; padding: 24px; }
+    #lightbox img { max-width: 95%; max-height: 95%; border-radius: 8px; background: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 Báo Cáo EDA Trực Quan — Tiếng Anh–Anh (<code>en-UK</code>, BESSTIE)</h1>
+    <p>Phân tích khám phá dữ liệu thuần trên phương ngữ Anh–Anh (<code>train.csv</code> + <code>valid.csv</code>, không gồm AU và file mẫu)</p>
+  </header>
+
+  <nav>
+    <a href="#quality">1. Chất lượng dữ liệu</a>
+    <a href="#univariate">2. Đơn biến &amp; Độ dài</a>
+    <a href="#multivariate">3. Đa biến &amp; Source</a>
+    <a href="#linguistic">4. Đặc trưng &amp; VIF</a>
+    <a href="#ngrams">5. Top N-grams</a>
+    <a href="#pipeline">6. Đề xuất tiền xử lý</a>
+  </nav>
+
+  <div class="container">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Tổng mẫu en-UK</div>
+        <div class="value">3,208</div>
+        <div class="sub">Train: 2,822 | Valid: 386</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Missing Values</div>
+        <div class="value" style="color: var(--accent);">0</div>
+        <div class="sub">Sạch 100% trên cả 5 cột</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Tỷ lệ Sarcasm = 1</div>
+        <div class="value" style="color: var(--warn);">7.76%</div>
+        <div class="sub">Mất cân bằng nặng (~1 : 11.9)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Source × Sentiment</div>
+        <div class="value">V = 0.607</div>
+        <div class="sub">Google 74.8% Pos | Reddit 11.5% Pos</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Sentiment × Sarcasm</div>
+        <div class="value">98.8%</div>
+        <div class="sub">246/249 câu mỉa mai là Negative</div>
+      </div>
+    </div>
+
+    <section class="card" id="quality">
+      <h2>1. Kiểm tra chất lượng dữ liệu (<code>en-UK</code>)</h2>
+      <table>
+        <thead>
+          <tr><th>Tập dữ liệu</th><th>Số dòng (en-UK)</th><th>Missing</th><th>Trùng nội bộ</th><th>Trùng Train ∩ Valid</th><th>Trạng thái</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>train.csv</b></td><td>2,822</td><td>0</td><td>7 exact / 8 normalized</td><td>4 mẫu chuẩn hóa</td><td><span class="badge warn">Khử 8 trùng nội bộ + 4 overlap</span></td></tr>
+          <tr><td><b>valid.csv</b></td><td>386</td><td>0</td><td>0 / 0</td><td>—</td><td><span class="badge ok">Sạch hoàn toàn</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="univariate">
+      <h2>2. Phân tích đơn biến &amp; Phân phối độ dài</h2>
+      <div class="chart-box">
+        <img src="01_uk_splits_and_class_balance.png" alt="UK Splits and Class Balance" onclick="openLightbox(this.src)" />
+        <div class="chart-caption">Hình 1: Quy mô mẫu en-UK theo Split &amp; Source và phân phối mất cân bằng rất nặng ở Sarcasm (~7.77%).</div>
+      </div>
+      <div class="chart-box">
+        <img src="03_uk_text_length_distributions_log.png" alt="UK Text Length" onclick="openLightbox(this.src)" />
+        <div class="chart-caption">Hình 3: Số từ lệch phải (Skew = 2.61) chuyển về gần chuẩn sau log1p (Skew = -0.52); câu mỉa mai ngắn hơn một nửa câu thường.</div>
+      </div>
+      <div class="callout tip">
+        <b>Lưu ý quan trọng:</b> Với <code>sarcasm = 1</code> chỉ chiếm <b>7.77%</b>, bắt buộc đánh giá bằng <b>Macro-F1</b> và bật <code>class_weight="balanced"</code>.
+      </div>
+    </section>
+
+    <section class="card" id="multivariate">
+      <h2>3. Phân tích đa biến: Sentiment × Sarcasm &amp; Source (Google vs Reddit)</h2>
+      <div class="chart-box">
+        <img src="02_uk_multivariate_source_and_labels.png" alt="UK Multivariate" onclick="openLightbox(this.src)" />
+        <div class="chart-caption">Hình 2: Mối liên hệ Sentiment × Sarcasm (χ² = 279.65, V = 0.2953) và sự phân hóa rõ rệt giữa Google Reviews vs Reddit trên en-UK.</div>
+      </div>
+      <ul>
+        <li><b>Google Reviews:</b> 74.82% tích cực, chỉ có <b>0.05%</b> mỉa mai.</li>
+        <li><b>Reddit:</b> 88.54% tiêu cực (chỉ 11.46% tích cực), nhưng chứa tới <b>21.70%</b> mẫu mỉa mai.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="linguistic">
+      <h2>4. Đặc trưng ngôn ngữ, Kiểm định Mann–Whitney U &amp; Đa cộng tuyến (VIF)</h2>
+      <div class="chart-box">
+        <img src="04_uk_linguistic_features_vs_targets.png" alt="UK Linguistic Features" onclick="openLightbox(this.src)" />
+        <div class="chart-caption">Hình 4: So sánh giá trị trung bình các đặc trưng ngôn ngữ trên en-UK (câu mỉa mai ngắn hơn và dùng dấu ? gấp ~2.7 lần).</div>
+      </div>
+      <div class="chart-box">
+        <img src="05_uk_correlation_heatmap_and_vif.png" alt="UK Correlation and VIF" onclick="openLightbox(this.src)" />
+        <div class="chart-caption">Hình 5: Ma trận tương quan Pearson và kiểm tra đa cộng tuyến VIF (chỉ char_len và word_count có VIF &gt; 5).</div>
+      </div>
+    </section>
+
+    <section class="card" id="ngrams">
+      <h2>5. Top 15 N-grams phân biệt cao nhất trên <code>en-UK</code> (χ²)</h2>
+      <div class="chart-box">
+        <img src="06_uk_top_discriminative_terms.png" alt="UK Top Ngrams" onclick="openLightbox(this.src)" />
+        <div class="chart-caption">Hình 6: Top 15 N-grams đạt điểm Chi-Square cao nhất cho Sentiment và Sarcasm trên tập en-UK.</div>
+      </div>
+    </section>
+
+    <section class="card" id="pipeline">
+      <h2>6. Đề xuất Tiền xử lý &amp; Mô hình hóa cho <code>en-UK</code></h2>
+      <ol>
+        <li><b>Làm sạch:</b> Khử 8 dòng trùng nội bộ trong <code>train.csv</code> và 4 dòng trùng <code>valid.csv</code>; giữ từ phủ định và từ nối đối lập.</li>
+        <li><b>Biến số &amp; VIF:</b> Loại <code>char_len</code> (VIF = 175.46), dùng <code>log1p(word_count)</code> + <code>StandardScaler</code> cho mô hình tuyến tính.</li>
+        <li><b>Xử lý mất cân bằng (~7.8%):</b> Bật <code>class_weight="balanced"</code> và chọn mô hình tốt nhất theo <b>Macro-F1</b>.</li>
+        <li><b>Khai thác ngữ cảnh miền:</b> Thêm đặc trưng <code>is_reddit</code> và nối kết thông tin Sentiment → Sarcasm (98.8% câu mỉa mai mang Sentiment = 0).</li>
+      </ol>
+    </section>
+  </div>
+
+  <div id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt="Zoomed Chart" />
+  </div>
+  <script>
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").style.display = "flex";
+    }
+  </script>
+</body>
+</html>
